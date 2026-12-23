@@ -194,7 +194,16 @@ function setupGames(){
   $('keep').onclick=()=>decide('saved')
   $('discard').onclick=()=>decide('removed')
   window.addEventListener('storage',e=>{
-    if(e.key==='activeGame'||e.key===gameKey('records'))location.reload()
+    if(e.key==='activeGame')location.reload()
+    if(e.key===gameKey('records')&&e.newValue){
+      records=JSON.parse(e.newValue)
+      showRecords()
+      validate()
+    }
+    if(e.key===gameKey('list')&&e.newValue!==null){
+      $('list').value=e.newValue
+      validate()
+    }
   })
 }
 async function decide(group){
@@ -440,7 +449,7 @@ async function poll(){
 async function init(){
   render(null)
   if(pages){
-    for(const src of ['./draw.js','./vendor/peerjs.min.js','./direct.js']){
+    for(const src of ['./draw.js','./vendor/peerjs.min.js','./direct.js?v=2']){
       await new Promise((resolve,reject)=>{
         const script=document.createElement('script')
         script.src=src

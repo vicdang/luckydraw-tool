@@ -1,8 +1,33 @@
 # Lucky Draw
 
-## GitHub Pages
+**[Mở Lucky Draw trên điện thoại ↗](https://vicdang.github.io/luckydraw-tool/)**
 
-Mở [trang host](https://vicdang.github.io/luckydraw-tool/) trên điện thoại. Bấm bánh răng, sao chép đường dẫn Màn hình lớn và mở trên máy chiếu. Đợi host báo đã kết nối. Giữ trang host mở và điện thoại sáng. Dùng một tab host. Mỗi trình duyệt có dữ liệu riêng, lịch sử trên localhost không tự chuyển sang bản online.
+Điều khiển quay số từ điện thoại và công bố kết quả trên TV hoặc máy chiếu. Host thấy đủ mã trúng thưởng và có thể mở từng ô theo thứ tự tùy chọn.
+
+<table>
+  <tr>
+    <th width="32%">Điện thoại của host</th>
+    <th width="68%">Màn hình khán giả</th>
+  </tr>
+  <tr>
+    <td valign="middle"><img src="docs/screenshots/host.png" width="100%" alt="Host thấy mã 183619, hai ô viền vàng và các nút xác nhận kết quả"></td>
+    <td valign="middle">
+      <img src="docs/screenshots/reveal.png" width="100%" alt="TV đang ẩn chữ số thứ hai và thứ năm của mã trúng thưởng">
+      <br>
+      <img src="docs/screenshots/winner.png" width="100%" alt="TV công bố mã 183619 với hiệu ứng pháo giấy sau khi mở đủ các ô">
+    </td>
+  </tr>
+</table>
+
+## Bắt đầu
+
+1. Mở [trang host](https://vicdang.github.io/luckydraw-tool/) trên điện thoại. Nhấn **⚙ Cài đặt** để nhập danh sách và chọn các vị trí ẩn.
+2. Trong mục **Màn hình lớn**, nhấn **Sao chép link** và mở đường dẫn đó trên TV hoặc máy chiếu.
+3. Kiểm tra mã phòng trên hai màn hình khớp nhau. Khi host báo đã kết nối, nhấn **Bắt đầu quay**.
+
+Giữ trang host mở và điện thoại sáng. Dữ liệu lưu theo trình duyệt và địa chỉ web. Lịch sử trên localhost không tự chuyển sang bản online.
+
+## GitHub Pages
 
 Bản Pages dùng PeerJS 1.5.5 (public/vendor/peerjs-LICENSE) với máy chủ báo hiệu công cộng và Google STUN để thiết lập WebRTC. Không có TURN dự phòng. Một số mạng chặn kết nối trực tiếp, khi đó thử cùng Wi-Fi. Bất kỳ ai có đường dẫn màn hình đều xem được kết quả công khai. Chỉ chia sẻ đường dẫn với người cần xem.
 

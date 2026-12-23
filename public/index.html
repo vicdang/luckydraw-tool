@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucky Draw</title>
+<link rel="stylesheet" href="./style.css">
+<main>
+<header><div class="hostInfo"><b id="activeGame">Lucky Draw</b><span id="status">Đang kết nối…</span></div>
+<button id="gear" hidden aria-label="Cài đặt" aria-haspopup="dialog" aria-controls="preferences" aria-expanded="false">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+<path d="M10 2h4l.6 2.4 2 .9 2.2-1.2 2.9 3-1.3 2.2.8 1.6 1.8.5v3.2l-2.3.6-.9 1.8 1.1 2-2.8 2.6-2.1-1.2-1.8.7-.6 2H10l-.6-2.3-1.9-.8-2 1.1-2.8-2.8 1.1-2-.8-1.9-2-.6v-3.6l2.2-.6.8-1.9-1.1-2L5.7 3l2.1 1.2 1.7-.5z" transform="translate(.6 .1) scale(.95)"/>
+<circle cx="12" cy="12" r="3.6"/></svg></button></header>
+<section>
+<div class="stars">✧　✦　✧</div>
+<h1>Lucky Draw</h1>
+<div id="caption">SẴN SÀNG QUAY</div>
+<div id="odds" hidden></div>
+<div id="cards"></div>
+<div id="hint"></div>
+</section>
+<div id="controls" hidden>
+<div id="decisions" hidden>
+<div class="row"><button id="keep">✓ Hợp lệ</button><button id="discard">Hủy kết quả</button></div>
+<p>Cả hai lựa chọn đều công bố toàn bộ mã trên màn hình lớn.</p>
+</div>
+<button id="stop" hidden>■　Dừng ngay</button>
+<button id="start">▶　Bắt đầu quay</button>
+<p id="remaining" role="status"></p>
+<article id="results">
+<details><summary id="history"></summary>
+<div id="recordBoard">
+<div class="kept"><strong>✓ Hợp lệ <span id="savedCount"></span></strong><div id="winners" class="codes"></div></div>
+<div class="rejected"><strong>✕ Đã hủy <span id="removedCount"></span></strong><div id="removed" class="codes"></div></div>
+</div>
+<small>Cả hai nhóm đều hiển thị trên màn hình lớn và không quay lại trong game này.</small>
+</details></article>
+</div>
+<dialog id="preferences" aria-labelledby="preferencesTitle">
+<div class="menuHead"><h2 id="preferencesTitle">Cài đặt</h2><button id="closePrefs" aria-label="Đóng cài đặt" autofocus>×</button></div>
+<article id="library">
+<strong>Quản lý game</strong>
+<div class="row"><select aria-label="Chọn game" id="games"></select><button id="createGame">+ Tạo game</button></div>
+</article>
+
+<article>
+<details id="config"><summary>Cấu hình quay <small id="brief"></small></summary>
+<fieldset id="settings">
+<label for="title">Tên trò chơi trên màn hình lớn</label>
+<input id="title" maxlength="60" placeholder="Lucky Draw">
+<div class="row">
+<label>Số chữ số<select id="size"></select></label>
+<label>Số ô ẩn<select id="masks"></select></label>
+</div>
+<p>Chạm từng vị trí để ẩn hoặc hiện. Ô vàng sẽ bị ẩn.</p>
+<div id="positions"></div>
+<label class="row" for="duration">Thời gian quay mỗi ô <output id="seconds"></output></label>
+<input id="duration" type="range" min="1" max="10" step="0.5" value="2">
+<button id="save">Áp dụng cấu hình</button>
+</fieldset></details></article>
+<article><details><summary id="count"></summary>
+<div class="row" id="sources">
+<button aria-pressed="true" data-mode="manual">Thủ công</button>
+<button aria-pressed="false" data-mode="upload">Nhập file</button>
+<button aria-pressed="false" data-mode="test">Tạo thử</button>
+</div>
+<div id="upload" hidden>
+<label for="file">Chọn TXT, XLS hoặc XLSX (tối đa 5 MB)</label>
+<input id="file" type="file" accept=".txt,.xls,.xlsx">
+<div id="excel" hidden>
+<label>Trang tính<select id="sheet"></select></label>
+<label>Cột mã<select id="column"></select></label>
+<label><input type="checkbox" id="skip"> Bỏ qua dòng tiêu đề</label>
+<p>Ô dạng số sẽ được thêm số 0 bên trái cho đủ độ dài mã.</p>
+</div>
+<small id="preview" role="status"></small>
+<button id="applyFile" disabled>Dùng danh sách từ file</button>
+</div>
+<div id="test" hidden>
+<label for="quantity">Số mã ngẫu nhiên không trùng</label>
+<input id="quantity" type="number" inputmode="numeric" min="1" value="10">
+<button id="generate">Tạo danh sách thử</button>
+<small id="testInfo" role="status"></small>
+</div>
+<div id="manual">
+<label for="list">Nhập hoặc dán các mã cách nhau bằng xuống dòng, dấu phẩy hoặc khoảng trắng.</label>
+<textarea id="list" spellcheck="false"></textarea>
+</div><small id="validation" role="alert"></small>
+</details>
+</article>
+<article><strong>Màn hình lớn</strong><label class="row oddsSwitch">Hiển thị tỷ lệ trúng giải trên TV
+<input type="checkbox" id="showOdds" role="switch"></label>
+<small id="oddsPreview"></small>
+
+<p>Mở đường dẫn này trên máy chiếu hoặc TV.</p>
+<input readonly id="url" aria-label="Đường dẫn màn hình lớn">
+<div class="row"><button id="copy">Sao chép link</button><a target="_blank" id="view">Mở màn hình ↗</a></div>
+</article>
+<button id="donePrefs">Xong</button>
+</dialog>
+<button hidden id="full" aria-label="Toàn màn hình">⛶</button>
+</main>
+<dialog id="deleteCard" aria-labelledby="deleteTitle">
+<form method="dialog">
+<h2 id="deleteTitle">Xóa thẻ <b id="deleteCode"></b>?</h2>
+<p id="deleteNote">Thẻ sẽ biến mất trên cả điện thoại và màn hình lớn.</p>
+<button value="return" id="returnCode">Đưa lại vào danh sách quay</button>
+<button value="exclude" id="excludeCode">Loại hẳn khỏi game này</button>
+<button value="cancel" autofocus>Quay lại</button>
+</form>
+</dialog>
+<dialog id="hostDialog" aria-labelledby="dialogTitle" aria-describedby="dialogText">
+<form method="dialog" novalidate>
+<h2 id="dialogTitle"></h2>
+<p id="dialogText"></p>
+<label id="nameField">Tên game
+<input id="gameName" autocomplete="off" maxlength="60" placeholder="Ví dụ: Giải đặc biệt" aria-describedby="nameError">
+<small id="nameError" role="alert"></small>
+</label>
+<button value="ok" id="dialogOK"></button>
+<button value="cancel" id="dialogCancel">Quay lại</button>
+</form>
+</dialog>
+<script src="./app.js"></script>
+</html>

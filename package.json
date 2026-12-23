@@ -1,0 +1,1 @@
+{"name":"lucky-draw","private":true,"scripts":{"start":"node local.js"},"engines":{"node":">=22"}}
